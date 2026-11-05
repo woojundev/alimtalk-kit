@@ -120,7 +120,7 @@ imagegen으로 택배 트럭 일러스트 만들어서 "오늘 배송이 시작�
 ```
 요구 파악 ─▶ 유형 선택 ─▶ 템플릿 JSON 작성 ─▶ validate-template
    ─▶ 이미지 렌더링 ─▶ 결과 PNG 눈으로 확인 + validate-image
-   ─▶ 최종본 제시(본문·변수·버튼·이미지·명령)
+   ─▶ 카톡 말풍선 미리보기(preview) ─▶ 최종본 제시(본문·변수·버튼·이미지·명령)
    ─▶ [사용자 승인] ─▶ 이미지 업로드 ─▶ 템플릿 등록 ─▶ 검수 요청
    ─▶ [승인된 뒤, 사용자 승인] ─▶ 테스트 발송 ─▶ 본 발송
 ```
@@ -215,7 +215,18 @@ node validate-template.mjs template.json
 }
 ```
 
-본문 1,000자, 부가정보 500자·변수 불가, 강조표기 제목 50자·보조문구 18자, 버튼 5개·버튼명 14자, 아이템리스트 조건, 유형 간 충돌, 포괄적 변수(`#{내용}`), 광고성 표현 등을 검사합니다. 필드 이름은 `solactl kakao template create` 옵션과 대응합니다.
+본문 1,000자, 부가정보 500자·변수 불가, 강조표기 제목 50자·보조문구 18자, 버튼 5개·버튼명 14자, 아이템리스트 조건, 유형 간 충돌, 포괄적 변수(`#{내용}`), 광고성 표현, 본문에 섞인 수신 사유·문의 안내(부가정보 `extra`로 옮기라는 경고) 등을 검사합니다. 필드 이름은 `solactl kakao template create` 옵션과 대응합니다.
+
+### 카톡 미리보기
+
+```bash
+node preview.mjs template.json --image out.png --vars '{"고객명":"홍길동","주문번호":"20261105-0012"}' \
+  --channel "ACME MART" --accent "#FF6B00" --out preview.png
+```
+
+템플릿 JSON과 이미지를 카카오톡 말풍선처럼 그려서(2배율 PNG) 등록 전에 사용자에게 보여 줄 수 있습니다. 템플릿 여러 개를 주면 나란히 그립니다(`--image a.png,b.png`). 본문 `#{변수}`는 `--vars` 값으로 바꾸고, 부가정보(`extra`)는 본문 아래 작은 회색 글씨로 그립니다. 실제 카카오톡 화면과 픽셀 단위로 같지는 않습니다.
+
+![카톡 미리보기](docs/examples/preview.png)
 
 ### 이미지 검증
 
@@ -289,7 +300,7 @@ alimtalk-kit/
     │   ├── solactl-workflow.md      업로드·등록·검수·발송 순서
     │   ├── review-rules.md          반려 사유, 정보성/광고성
     │   └── icons.md                 아이콘 목록, 공식 아이콘
-    ├── scripts/                   render / validate-* / upload-image / fetch-official-assets / import-icons
+    ├── scripts/                   render / preview / validate-* / upload-image / fetch-official-assets / import-icons
     └── assets/
         ├── fonts/                 Spoqa Han Sans Regular·Bold (SIL OFL 1.1)
         └── icons/                 번들 아이콘 (ISC)

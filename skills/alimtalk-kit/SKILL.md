@@ -29,8 +29,11 @@ node render.mjs --help
 2. **유형 선택**: 메시지 유형(BA/EX/AD/MI)과 강조 유형(NONE/TEXT/IMAGE/ITEM_LIST) 결정 → `references/template-spec.md`.
    강조표기형(TEXT)·이미지형(IMAGE)·아이템리스트형은 서로 동시에 쓸 수 없다.
 3. **템플릿 JSON 작성** → `node scripts/validate-template.mjs tpl.json` 로 검증, 오류 0이 될 때까지 수정.
+   본문은 무슨 일인지 핵심만 짧게 쓴다. 수신 사유(`…요청하신 분께 보내는 안내예요`)·문의처 같은 보조 안내는 본문에 넣지 말고
+   **부가정보형(EX)의 `extra`**로 둔다(본문 아래 작은 회색 글씨, 변수 불가). 이미지형·강조표기형과 함께 쓸 수 있다.
 4. **이미지(이미지형일 때)**: 아래 "이미지 만들기" → 만든 PNG를 **반드시 열어서 눈으로 확인**하고 `validate-image.mjs`로 검증.
-5. **사용자에게 최종본 제시**: 본문, 변수, 버튼, 이미지 미리보기, 실행할 명령.
+5. **사용자에게 최종본 제시**: `node scripts/preview.mjs tpl.json --image out.png --vars '{"주문번호":"1234"}' --channel 채널명 --accent "#RRGGBB" --out preview.png`
+   로 카카오톡 말풍선 미리보기를 만들어 **열어서 확인한 뒤** 보여 준다(템플릿 여러 개는 나란히, `--image a.png,b.png`). 함께 본문, 변수, 버튼, 실행할 명령.
 6. **승인 후에만** 이미지 업로드 → 템플릿 등록 → 검수 요청 → (승인된 뒤) 발송. 순서와 명령은 `references/solactl-workflow.md`.
 
 ## 이미지 만들기

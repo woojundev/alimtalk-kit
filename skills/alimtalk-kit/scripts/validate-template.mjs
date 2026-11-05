@@ -38,6 +38,10 @@ if (extra) {
   if (len(content) + len(extra) > 1000) err(`본문+부가정보 ${len(content) + len(extra)}자가 합계 1,000자를 넘습니다.`);
 }
 
+// 수신 사유·문의 같은 보조 안내는 부가정보(EX extra)로 두고 본문은 핵심만
+const NOTICE = /본 메시지는|이 메시지는|보내는 안내|발송되었습니다|발송돼요|발송됩니다|문의는|문의사항|고객센터|※/;
+if (NOTICE.test(content)) warn('본문에 수신 사유·문의 같은 보조 안내가 있습니다. 부가정보형(messageType EX)의 extra로 옮기면 본문 아래에 작은 회색 글씨로 분리됩니다(extra는 변수 불가).');
+
 // 변수
 const names = vars(content);
 if (new Set(names).size > 40) err('변수가 40개를 넘습니다.');
