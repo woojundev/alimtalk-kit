@@ -19,7 +19,7 @@ const HELP = `알림톡 이미지형 렌더러 (800x400, 배경 #F9F9F9, Spoqa H
 공통
   --out FILE        출력 경로(PNG, 500KB 초과 시 자동 압축/JPG 전환)
   --accent COLOR    아이콘 포인트 색(기본 ${DEFAULT_ACCENT}). none이면 외곽선만
-  --art-scale 0.5~1   일러스트/오브젝트 크기 배율(--art, 기본 1 = 우하단 최대 영역에 맞춤). 최소 영역 230px 아래로는 줄지 않음
+  --art-scale 0.5~1   일러스트/오브젝트 크기 배율(--art, 1 = 우하단 최대 영역에 맞춤, 기본 0.85, --bleed는 기본 1). 최소 영역 230px 아래로는 줄지 않음
   --icon-scale 0.75~1.1  아이콘 글리프 크기 배율(공식 아이콘 102~144px 범위)
   --style fill|outline      아이콘 스타일(기본: 아이콘별 기본값). outline = 외곽선 + 뱃지
   --badge check|alert|none  우하단 노란 뱃지(공식 배송완료·주문체결 스타일)
@@ -43,8 +43,8 @@ const fail = (msg) => { console.error(`오류: ${msg}`); process.exit(2); };
 const splitLines = (s) => s.replace(/\\\|/g, '|').replace(/\\n/g, '|').split('|').map((l) => l.trim()).filter(Boolean);
 const chars = (s) => [...s].length;
 const warnings = [];
-const num = (v, name, lo, hi) => {
-  if (v == null) return 1;
+const num = (v, name, lo, hi, def = 1) => {
+  if (v == null) return def;
   const n = Number(v);
   if (!(n >= lo && n <= hi)) { console.error(`오류: --${name} 은 ${lo}~${hi} 사이여야 합니다.`); process.exit(2); }
   return n;
@@ -99,7 +99,7 @@ async function renderTextMixed() {
       ? { x: 800 - m.max.w, y: 400 - m.max.h, w: m.max.w, h: m.max.h }
       : { x: 800 - m.right - (m.max.w - m.right), y: 400 - m.bottom - (m.max.h - m.bottom), w: m.max.w - m.right, h: m.max.h - m.bottom };
     let fit = fitContain(prepared.width, prepared.height, maxBox);
-    const k = num(a['art-scale'], 'art-scale', 0.5, 1);
+    const k = num(a['art-scale'], 'art-scale', 0.5, 1, a.bleed ? 1 : m.defaultScale);
     if (k < 1) {
       const floor = m.min.w / Math.max(fit.w, fit.h); // 긴 변이 최소 230px 아래로 내려가지 않게
       const kk = Math.max(k, Math.min(1, floor));

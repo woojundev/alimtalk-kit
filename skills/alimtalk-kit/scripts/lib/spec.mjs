@@ -33,6 +33,7 @@ export const TEXT_MIXED = {
   art: {
     min: { w: 230, h: 230 },
     max: { w: 400, h: 320 }, // 최대 영역은 우하단 모서리 기준
+    defaultScale: 0.85, // 최대 영역에 꽉 채우면 제목보다 그림이 먼저 보여서 조금 줄인다(공식 값 아님)
     right: 20,
     bottom: 16,
   },

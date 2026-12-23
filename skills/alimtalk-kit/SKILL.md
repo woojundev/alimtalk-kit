@@ -77,7 +77,7 @@ node scripts/import-icons.mjs            # PSD의 icon_* 레이어 추출 → --
    `"flat vector illustration of a delivery truck, bold dark outlines, limited palette, centered, isolated on a plain pure white background, no text, no shadow"`
 2. 가능하면 `background: "transparent"`로 받는다. 안 되면 단색 배경으로 받아도 된다(가장자리에서 연결된 배경만 제거하므로 그림 안쪽 흰색은 보존된다).
 3. `node scripts/render.mjs --type text --text "..." --art art.png --out out.png` → 출력에 "배경을 자동 제거했습니다" 경고가 나오면 **결과 PNG를 열어 가장자리와 잘림을 확인**한다. 이상하면 배경이 더 단순한 소재로 다시 생성한다.
-4. 소재는 우하단 영역(최소 230x230 ~ 최대 400x320)에 맞춰 자동 배치된다. 아주 큰 소재가 모서리에 붙길 원하면 `--bleed`.
+4. 소재는 우하단 영역(최소 230x230 ~ 최대 400x320)에 자동 배치된다. 기본 크기는 최대 영역의 85%다(꽉 채우면 제목보다 그림이 먼저 보인다). 아주 큰 소재가 모서리에 붙길 원하면 `--bleed`.
    "좀 작게/크게" 요청은 `--art-scale 0.5~1`(긴 변이 230px 아래로는 자동 제한)과 `--icon-scale 0.75~1.1`로 조절한다. 입력 이미지를 줄여도 영역에 맞춰 다시 키워지므로 소용없다.
 5. 생성형 AI 소재는 카카오 심사에서 별도 표기·제한이 있을 수 있다. 공식 심사 가이드를 확인하도록 사용자에게 알린다(`references/review-rules.md`). 실존 인물·유명 캐릭터·타사 로고를 요청하지 않는다.
 
